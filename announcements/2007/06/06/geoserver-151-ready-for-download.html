@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html>
+    <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>GeoServer 1.5.1 ready for download</title>
+    <meta name="viewport" content="width=device-width">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:400,800" type="text/css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css"  type="text/css"/>
+
+    
+    <link rel="stylesheet" href="/css/bootstrap-3.0.3.min.css">
+    <link rel="stylesheet" href="/css/ol.css"/>
+    <link rel="stylesheet" href="/css/app.css">
+    <link rel="alternate" type="application/atom+xml" title="Atom feed" href="https://geoserver.org/feed.xml">
+
+    <link rel="shortcut icon" href="/favicon.ico">
+  </head>
+
+  <body >
+      <nav class="navbar" role="navigation">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle" data-toggle="collapse" 
+              data-target="#gs-navbar-collapse">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="/">GeoServer</a>
+    </div>
+
+    <div class="collapse navbar-collapse" id="gs-navbar-collapse">
+      <ul class="nav navbar-nav navbar-right">
+        <li>
+          <a href="/about">About</a>
+        </li>
+        <li>
+          <a href="/blog" target="_blank">Blog</a>
+        </li>        
+        <li>
+          <a href="/download">Download</a>
+        </li>
+        <li>
+          <a href="https://docs.geoserver.org">Documentation</a>
+        </li>
+        <li class="dropdown">
+          <a href="#" class="dropdown-toggle" data-toggle="dropdown">Community <b class="caret"></b></a>
+          <ul class="dropdown-menu">
+            <li><a href="/ai">AI policy</a></li>
+            <li><a href="/comm">Community Support</a></li>
+            <li><a href="/support">Commercial Support</a></li>
+            <li><a href="/issues">Issue Tracker</a></li>
+            <li><a href="/devel">Community Development</a></li>
+            <li><a href="/sponsor">Sponsorship</a></li>
+            <li><a href="/roadmap">Roadmap</a></li>
+            <li><a href="https://github.com/geoserver/geoserver/wiki/Home" target="_blank">Wiki</a></li>
+            <li><a href="https://github.com/geoserver/geoserver/graphs/contributors">Contributors</a></li>
+            <li><a href="https://github.com/geoserver/geoserver/blob/master/CODE_OF_CONDUCT.md">Code of Conduct</a></li>
+            <li><a href="/license">License</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="https://github.com/geoserver/geoserver" target="_blank">GitHub</a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+      <div class="background">
+        <div class="post-body">
+          <div class="wrapper /announcements/2007/06/06/geoserver-151-ready-for-download">
+            <div class="content">
+              <div class="post">
+
+                <header class="post-header">
+                  <h1 class="post-title">GeoServer 1.5.1 ready for download</h1>
+                  <p class="post-meta">Jun 6, 2007 • Chris Holmes</p>
+                </header>
+
+                <article class="post-content">
+                  <p>The GeoServer team is pleased to announce the latest release in the stable 1.5.x series.  It’s great to see GeoServer settling to be a really mature project, as most of the <a href="#release-notes">changes</a> done for 1.5.1 were actually improvements instead of bug fixes.  The big change is that we’re shipping with <a href="http://openlayers.org">OpenLayers</a> as our default preview and demo application.  And we took a bit of extra time to get GeoServer producing tiles with nice labels by borrowing ‘metaTile’ ideas from <a href="https://web.archive.org/web/20070606/http://labs.metacarta.com/wms-c">TileCache</a>, creating them on the fly and in memory.  This summer we’ve got a Google Summer of Code <a href="http://code.google.com/soc/osgeo/appinfo.html?csaid=FED722EC29A37BC5">project</a> to work on Tile Caching, so soon those tiles will be cached to disk (and distributed about) as well.</p>
+
+<p>The other fun OpenLayers improvement we’ve got is making it available as an output format.  So instead of</p>
+
+<blockquote>
+  <p><a href="http://localhost:8080/geoserver/wms?bbox=-130,24,-66,50&amp;styles=&amp;request=GetMap&amp;layers=topp:states&amp;width=550&amp;height=250&amp;srs=EPSG:4326&amp;Format=image/png">http://server.org/geoserver/wms?bbox=-13….&amp;Format=image/png</a></p>
+</blockquote>
+
+<p>You can do</p>
+
+<blockquote>
+  <p><a href="http://localhost:8080/geoserver/wms?bbox=-130,24,-66,50&amp;styles=&amp;request=GetMap&amp;layers=topp:states&amp;width=550&amp;height=250&amp;srs=EPSG:4326&amp;Format=application/openlayers">http://server.org/geoserver/wms?bbox=-13…&amp;Format=application/openlayers</a></p>
+</blockquote>
+
+<p>and you’ll get an interactive OpenLayers map instead of a mere png image.  Just put <em><strong>Format=application/openlayers</strong></em> on any WMS request and we’ll make an OpenLayers map with it, changing the default parameters as you pass them in.</p>
+
+<p>And if putting in all those WMS values in is too much for you, we’ve now got a WMS reflector that makes some guesses as to reasonable defaults.  So you can do:</p>
+
+<blockquote>
+  <p><a href="http://localhost:8080/geoserver/wms/reflect?layers=topp:states">http://localhost:8080/geoserver/wms/reflect?layers=topp:states  </a></p>
+</blockquote>
+
+<p>The defaults aren’t ideal yet, we’re hoping to improve them for the next release to be able to derive more defaults, like take in to account the bbox of the dataset.</p>
+
+<p>Past OpenLayers we’ve got a lot of nice KML improvements.  First up we’ve got templates, see the <a href="https://web.archive.org/web/20070606/http://docs.codehaus.org/display/GEOSDOC/KML+Placemark+Templates">new tutorial</a> on this great feature.  We’ve leveraged the great <a href="http://freemarker.sourceforge.net/">FreeMarker</a> templating library to give users incredibly powerful control over the output of KML pop-ups.  Soon we’ll also make this available to GetFeatureInfo and GeoRSS as well.  Our old pop-ups would just dump attribute information, now users can make use of KML’s html features and link in content using the information stored in their geospatial data.</p>
+
+<p>Other KML improvements include <a href="https://web.archive.org/web/20070606/http://docs.codehaus.org/display/GEOSDOC/Google+Earth#GoogleEarth-superoverlay">our first crack</a> at <a href="http://code.google.com/apis/kml/documentation/kml_21tutorial.html#superoverlays">SuperOverlays</a>, which are easily one of the most powerful features in Google Earth.  We’ve taken most all the complexity out of them, allowing users to just configure their layers in GeoServer and we’ll automatically do the super overlay.  Right now GeoServer generates all data on the fly, but soon we should have a few caching options.  We also have a few other small improvements for KML, like picking up point icons from SLD, a param to <a href="https://web.archive.org/web/20070606/http://docs.codehaus.org/display/GEOSDOC/Google+Earth#GoogleEarth-legend">add a Legend</a> to Google Earth, and cleaning our output up so it works with Google Maps better.</p>
+
+<p>We’ve also had some great contributions this release.  Saul Farber of MassGIS has his ArcSDE raster support in pretty good shape, and is looking for users to test it out and give feedback.  If anyone gets it going with Google Earth Superoverlays do let us know.  More details will be on this blog soon. The other nice contributions were translations of the web admin console to Chinese and Portuguese, adding to Spanish, German, Japanese, and French.</p>
+
+<p>Please give us feedback on this release, especially on documentation and the KML improvements.  We’re looking to do a big press release  for the next release to highlight the recent work, and hopefully pick up some new users, so want to be sure everything is really tight.</p>
+
+<hr />
+
+<p>GeoServer 1.5.1 is available from the <a href="https://sourceforge.net/projects/geoserver/files/GeoServer/1.5.1/">SourceForge Download Page</a>. SourceForge Release 513796</p>
+
+<ul>
+  <li><a href="#release-notes">Release Notes</a></li>
+  <li><a href="https://sourceforge.net/projects/geoserver/files/GeoServer/1.5.1/geoserver-1.5.1.exe/download">geoserver-1.5.1.exe</a></li>
+  <li><a href="https://sourceforge.net/projects/geoserver/files/GeoServer/1.5.1/geoserver-1.5.1-bin.zip/download">geoserver-1.5.1-bin.zip</a></li>
+  <li><a href="https://sourceforge.net/projects/geoserver/files/GeoServer/1.5.1/geoserver-1.5.1-src.zip/download">geoserver-1.5.1-src.zip</a></li>
+  <li><a href="https://sourceforge.net/projects/geoserver/files/GeoServer/1.5.1/geoserver-1.5.1-war.zip/download">geoserver-1.5.1-war.zip</a></li>
+  <li><a href="https://sourceforge.net/projects/geoserver/files/GeoServer/1.5.1/geoserver-1.5.1-doc.zip/download">geoserver-1.5.1-doc.zip</a></li>
+  <li><a href="https://sourceforge.net/projects/geoserver/files/GeoServer/1.5.1/geoserver-1.5.1-javadoc.zip/download">geoserver-1.5.1-javadoc.zip</a></li>
+</ul>
+
+<p><a href="https://sourceforge.net/projects/geoserver/files/GeoServer/1.5.1/extensions/">Extensions download page</a></p>
+
+<h4 id="datastore-extensions">DataStore Extensions</h4>
+
+<ul>
+  <li><a href="https://sourceforge.net/projects/geoserver/files/GeoServer/1.5.1/extensions/geoserver-1.5.1-arcsde-plugin.zip/download">ArcSDE</a></li>
+  <li><a href="https://sourceforge.net/projects/geoserver/files/GeoServer/1.5.1/extensions/geoserver-1.5.1-gml-plugin.zip/download">GML</a></li>
+  <li><a href="https://sourceforge.net/projects/geoserver/files/GeoServer/1.5.1/extensions/geoserver-1.5.1-db2-plugin.zip/download">DB2</a></li>
+  <li><a href="https://sourceforge.net/projects/geoserver/files/GeoServer/1.5.1/extensions/geoserver-1.5.1-mysql-plugin.zip/download">MySQL</a></li>
+  <li><a href="https://sourceforge.net/projects/geoserver/files/GeoServer/1.5.1/extensions/geoserver-1.5.1-vpf-plugin.zip/download">VPF</a></li>
+  <li><a href="https://sourceforge.net/projects/geoserver/files/GeoServer/1.5.1/extensions/geoserver-1.5.1-wfs-plugin.zip/download">WFS</a></li>
+  <li><a href="https://sourceforge.net/projects/geoserver/files/GeoServer/1.5.1/extensions/geoserver-1.5.1-oracle-plugin.zip/download">Oracle</a></li>
+</ul>
+
+<h4 id="coverage-extensions">Coverage Extensions</h4>
+
+<ul>
+  <li><a href="https://sourceforge.net/projects/geoserver/files/GeoServer/1.5.1/extensions/geoserver-1.5.1-pyramid-plugin.zip/download">Image Pyramid</a></li>
+</ul>
+
+<p>Tested with: Jetty, Tomcat</p>
+
+<h2 id="release-notes">Release notes</h2>
+
+<p>New Feature:</p>
+
+<ul>
+  <li><a href="https://osgeo-org.atlassian.net/browse/GEOS-996">GEOS-996</a> add TIME and ELEVATION parameters in a Getmap request</li>
+</ul>
+
+<p>Improvement:</p>
+
+<ul>
+  <li><a href="https://osgeo-org.atlassian.net/browse/GEOS-993">GEOS-993</a> Icons for KML placemarks should pick up point SLD stylings</li>
+  <li><a href="https://osgeo-org.atlassian.net/browse/GEOS-998">GEOS-998</a> Allow WFS to serve features not having a geometry attribute</li>
+  <li><a href="https://osgeo-org.atlassian.net/browse/GEOS-1031">GEOS-1031</a> replace mapbuilder demos with openlayers</li>
+  <li><a href="https://osgeo-org.atlassian.net/browse/GEOS-1032">GEOS-1032</a> Only outlines on KML from an SLD</li>
+  <li><a href="https://osgeo-org.atlassian.net/browse/GEOS-1034">GEOS-1034</a> Support super overlays in GeoServer</li>
+  <li><a href="https://osgeo-org.atlassian.net/browse/GEOS-1040">GEOS-1040</a> Allow legend support in KML</li>
+  <li><a href="https://osgeo-org.atlassian.net/browse/GEOS-1041">GEOS-1041</a> Allow JPEG compression level to be user configurable</li>
+  <li><a href="https://osgeo-org.atlassian.net/browse/GEOS-1085">GEOS-1085</a> Portuguese Translation of GeoServer web admin</li>
+</ul>
+
+<p>Bug:</p>
+
+<ul>
+  <li><a href="https://osgeo-org.atlassian.net/browse/GEOS-747">GEOS-747</a> ArcSde datastore not outputting database queries</li>
+  <li><a href="https://osgeo-org.atlassian.net/browse/GEOS-1044">GEOS-1044</a> Issues with units in Geoserver 1.5.0</li>
+  <li><a href="https://osgeo-org.atlassian.net/browse/GEOS-1057">GEOS-1057</a> kml produces error is GMaps due to # on colors and NaN in coordinate values</li>
+  <li><a href="https://osgeo-org.atlassian.net/browse/GEOS-1059">GEOS-1059</a> Handle XML requests without sufficient service/version paramaters apprpriately</li>
+</ul>
+
+<p>Task:</p>
+
+<ul>
+  <li><a href="https://osgeo-org.atlassian.net/browse/GEOS-1056">GEOS-1056</a> Chinese translation</li>
+</ul>
+
+<p>Sub-task:</p>
+
+<ul>
+  <li><a href="https://osgeo-org.atlassian.net/browse/GEOS-1073">GEOS-1073</a> Replace mapbuilder tazmania demo with openlayers tazmania demo</li>
+  <li><a href="https://osgeo-org.atlassian.net/browse/GEOS-1076">GEOS-1076</a> Get labels working better with OpenLayers</li>
+  <li><a href="https://osgeo-org.atlassian.net/browse/GEOS-1077">GEOS-1077</a> Port changes to 1.5.x branch</li>
+  <li><a href="https://osgeo-org.atlassian.net/browse/GEOS-1078">GEOS-1078</a> Use single file compressed OpenLayers javascript file</li>
+</ul>
+
+<p>Wish:</p>
+
+<ul>
+  <li><a href="https://osgeo-org.atlassian.net/browse/GEOS-1222">GEOS-1222</a> visualize my wms file</li>
+</ul>
+
+                </article>
+
+            </div>
+          </div>
+        </div>
+        <div class="sidebar">
+          <script>
+            function toggleContents(target) {
+              if (target.classList.contains('toggled')) {
+                target.classList.remove('toggled')
+              } else {
+                target.classList.add('toggled')
+              }
+            }
+          </script> 
+          <style>
+.find-post {
+  position: relative;
+  margin: 10px 0;
+}
+.find-post input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 4px 6px;
+}
+.find-post ul {
+  display: none;
+  position: absolute;
+  z-index: 100;
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: #fff;
+  border: 1px solid #ccc;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+.find-post li {
+  padding: 4px 6px;
+  cursor: pointer;
+  font-size: 90%;
+}
+.find-post li span {
+  display: block;
+  color: #888;
+  font-size: 85%;
+}
+.find-post li.active,
+.find-post li:hover {
+  background: #e8f0f8;
+}
+</style>
+<form class="find-post" onsubmit="return findPost()">
+  <input id="find-post" autocomplete="off" placeholder="Find post" aria-label="Find post">
+  <ul id="find-post-list"></ul>
+</form>
+<script>
+var findPosts = null;
+var findMatches = [];
+var findActive = -1;
+
+function findLoad() {
+  if (findPosts) return;
+  findPosts = [];
+  fetch('/blog/titles.json').then(function (r) { return r.json(); }).then(function (posts) {
+    findPosts = posts;
+    findShow();
+  });
+}
+
+function findShow() {
+  var text = document.getElementById('find-post').value.toLowerCase();
+  var list = document.getElementById('find-post-list');
+  list.innerHTML = '';
+  findActive = -1;
+  findMatches = text ? findPosts.filter(function (p) { return p.t.toLowerCase().indexOf(text) >= 0; }).slice(0, 10) : [];
+  findMatches.forEach(function (p, i) {
+    var item = document.createElement('li');
+    item.textContent = p.t;
+    var date = document.createElement('span');
+    date.textContent = p.d;
+    item.appendChild(date);
+    item.addEventListener('mousedown', function () { window.location = p.u; });
+    list.appendChild(item);
+  });
+  list.style.display = findMatches.length ? 'block' : 'none';
+}
+
+function findMove(step) {
+  var items = document.querySelectorAll('#find-post-list li');
+  if (!items.length) return;
+  if (findActive >= 0) items[findActive].classList.remove('active');
+  findActive = (findActive + step + items.length) % items.length;
+  items[findActive].classList.add('active');
+}
+
+function findPost() {
+  var match = findMatches[findActive >= 0 ? findActive : 0];
+  if (match) window.location = match.u;
+  return false;
+}
+
+var findInput = document.getElementById('find-post');
+findInput.addEventListener('focus', findLoad);
+findInput.addEventListener('input', findShow);
+findInput.addEventListener('blur', function () { document.getElementById('find-post-list').style.display = 'none'; });
+findInput.addEventListener('keydown', function (e) {
+  if (e.key === 'ArrowDown') { findMove(1); e.preventDefault(); }
+  if (e.key === 'ArrowUp') { findMove(-1); e.preventDefault(); }
+  if (e.key === 'Escape') { findInput.value = ''; findShow(); }
+});
+</script>
+
+          <div class="sidebar-category" onclick="toggleContents(this)" />
+            <h4>&nbsp;Announcements</h4>
+            <ul>
+              
+                <li><a href="/announcements/vulnerability/2026/10/19/geoserver-3-0-2-released.html">GeoServer 3.0.2 Release</a></li>
+                
+              
+                <li><a href="/announcements/vulnerability/2026/10/19/geoserver-2-28-6-released.html">GeoServer 2.28.6 Release</a></li>
+                
+              
+                <li><a href="/announcements/vulnerability/2026/10/19/geoserver-2-27-7-released.html">GeoServer 2.27.7 Release</a></li>
+                
+              
+                <li><a href="/announcements/vulnerability/2026/08/14/geoserver-3-0-1-released.html">GeoServer 3.0.1 Release</a></li>
+                
+              
+                <li><a href="/announcements/vulnerability/2026/08/14/geoserver-2-28-5-released.html">GeoServer 2.28.5 Release</a></li>
+                
+              
+                <li><a href="/announcements/vulnerability/2026/08/14/geoserver-2-27-6-released.html">GeoServer 2.27.6 Release</a></li>
+                
+              
+                <li><a href="/announcements/vulnerability/2026/06/11/geoserver-3-0-0-released.html">GeoServer 3.0.0 Release</a></li>
+                
+              
+                <li><a href="/announcements/vulnerability/2026/05/25/geoserver-2-28-4-released.html">GeoServer 2.28.4 Release</a></li>
+                
+              
+                <li><a href="/announcements/2026/04/20/geoserver-3-0-RC-released.html">GeoServer 3.0-RC Release</a></li>
+                
+              
+                <li><a href="/announcements/2026/03/20/geoserver-2-28-3-released.html">GeoServer 2.28.3 Release</a></li>
+                
+                  
+            </ul>
+          </div>
+          
+          <!-- 2021 -->
+          
+            
+            
+            
+              
+            
+            
+            
+            
+            
+            
+          
+            
+            
+            
+            
+            
+              
+            
+            
+            
+            
+            
+            
+          
+            
+            
+            
+            
+            
+              
+            
+            
+            
+            
+            
+              
+            
+            
+            
+            
+            
+              
+            
+            
+            
+            
+            
+            
+          
+            
+            
+            
+            
+            
+              
+            
+            
+            
+            
+            
+            
+          
+          
+          
+          
+            
+            
+            
+            <div class="sidebar-category" onclick="toggleContents(this)" />
+              <h4>&nbsp;Vulnerability</h4>
+              <ul>
+                
+                  
+                  
+                  
+                  <li><a href="/vulnerability/2026/11/23/cve-update.html">GeoServer Security Update - November 2026</a></li>
+                  
+                
+                  
+                  
+                  
+                  <li><a href="/vulnerability/2026/11/18/java4shell-mitigation.html">Java4Shell (CVE-2026-114938): add one Java flag to GeoServer today</a></li>
+                  
+                
+                  
+                  
+                  
+                  <li><a href="/announcements/vulnerability/2026/10/19/geoserver-3-0-2-released.html">GeoServer 3.0.2 Release</a></li>
+                  
+                
+                  
+                  
+                  
+                  <li><a href="/announcements/vulnerability/2026/10/19/geoserver-2-28-6-released.html">GeoServer 2.28.6 Release</a></li>
+                  
+                
+                  
+                  
+                  
+                  <li><a href="/announcements/vulnerability/2026/10/19/geoserver-2-27-7-released.html">GeoServer 2.27.7 Release</a></li>
+                  
+                
+                  
+                  
+                  
+                  <li><a href="/vulnerability/2026/09/28/cve-update.html">GeoServer Security Update - September 2026</a></li>
+                  
+                
+                  
+                  
+                  
+                  <li><a href="/announcements/vulnerability/2026/08/14/geoserver-3-0-1-released.html">GeoServer 3.0.1 Release</a></li>
+                  
+                
+                  
+                  
+                  
+                  <li><a href="/announcements/vulnerability/2026/08/14/geoserver-2-28-5-released.html">GeoServer 2.28.5 Release</a></li>
+                  
+                
+                  
+                  
+                  
+                  <li><a href="/announcements/vulnerability/2026/08/14/geoserver-2-27-6-released.html">GeoServer 2.27.6 Release</a></li>
+                  
+                
+                  
+                  
+                  
+                  <li><a href="/announcements/vulnerability/2026/06/11/geoserver-3-0-0-released.html">GeoServer 3.0.0 Release</a></li>
+                  
+                    
+              </ul>
+            </div>
+          
+            
+            
+            
+            <div class="sidebar-category" onclick="toggleContents(this)" />
+              <h4>&nbsp;Behind The Scenes</h4>
+              <ul>
+                
+                  
+                  
+                  
+                  <li><a href="/behind%20the%20scenes/2026/06/11/geoserver-3-0-0-here-crowdfunding.html">GeoServer 3 is here, from crowdfunding to release</a></li>
+                  
+                
+                  
+                  
+                  
+                  <li><a href="/behind%20the%20scenes/2026/04/21/geoserver-3-rc-crowdfunding-success.html">GeoServer 3.0-RC, a crowdfunded success story</a></li>
+                  
+                
+                  
+                  
+                  
+                  <li><a href="/behind%20the%20scenes/2026/02/17/gs3-first-public-release-date.html">GeoServer 3 First public release date</a></li>
+                  
+                
+                  
+                  
+                  
+                  <li><a href="/behind%20the%20scenes/2025/11/05/gs3-update.html">GeoServer 3 Sprint Update</a></li>
+                  
+                
+                  
+                  
+                  
+                  <li><a href="/behind%20the%20scenes/2025/10/14/developer-update.html">GeoServer 2025 Q4 Developer Update</a></li>
+                  
+                
+                  
+                  
+                  
+                  <li><a href="/behind%20the%20scenes/2025/05/13/gs3-crowdfunding-surpassed.html">GeoServer 3 Crowdfunding Goal Surpassed!</a></li>
+                  
+                
+                  
+                  
+                  
+                  <li><a href="/behind%20the%20scenes/2025/05/13/developer-update.html">GeoServer 2025 Q2 Developer Update</a></li>
+                  
+                
+                  
+                  
+                  
+                  <li><a href="/behind%20the%20scenes/2025/04/08/gs3-last-call.html">GeoServer 3 Crowdfunding – Last Call!</a></li>
+                  
+                
+                  
+                  
+                  
+                  <li><a href="/behind%20the%20scenes/2025/01/21/gs3-80-percent-milestone.html">GeoServer 3 Crowdfunding Campaign Reaches Major Step: 80% Funding Completion</a></li>
+                  
+                
+                  
+                  
+                  
+                  <li><a href="/behind%20the%20scenes/2025/01/13/roadmap.html">GeoServer 2025 Roadmap</a></li>
+                  
+                    
+              </ul>
+            </div>
+          
+            
+            
+            
+            <div class="sidebar-category" onclick="toggleContents(this)" />
+              <h4>&nbsp;Tutorials</h4>
+              <ul>
+                
+                  
+                  
+                  
+                  <li><a href="/tutorials/2025/12/03/WPS-Buffer-Intersection.html">Master GeoServer WPS - Buffer & Intersection Analysis</a></li>
+                  
+                
+                  
+                  
+                  
+                  <li><a href="/tutorials/2025/09/28/geospatial-techno.html">Master GeoServer WPS - Key Input Categories You Need</a></li>
+                  
+                
+                  
+                  
+                  
+                  <li><a href="/tutorials/2025/08/15/geospatial-techno.html">Exploring Types of WPS Operations in GeoServer</a></li>
+                  
+                
+                  
+                  
+                  
+                  <li><a href="/tutorials/2025/07/06/geospatial-techno.html">GeoServer WPS Extension Installation Guide</a></li>
+                  
+                
+                  
+                  
+                  
+                  <li><a href="/tutorials/2025/05/21/geospatial-techno.html">GeoServer Installation and Upgrade Guide on Windows</a></li>
+                  
+                
+                  
+                  
+                  
+                  <li><a href="/tutorials/2025/04/07/wfs-transaction.html">Mastering WFS Transactions in GeoServer</a></li>
+                  
+                
+                  
+                  
+                  
+                  <li><a href="/tutorials/2025/02/10/geospatial-techno.html">Powerful SLD Styles & Filters in GeoServer</a></li>
+                  
+                
+                  
+                  
+                  
+                  <li><a href="/tutorials/2024/12/25/geospatial-techno.html">Using Logical Operators in GeoServer Filters</a></li>
+                  
+                
+                  
+                  
+                  
+                  <li><a href="/tutorials/2024/11/11/geospatial-techno.html">Exploring CQL/ECQL Filtering in GeoServer</a></li>
+                  
+                
+                  
+                  
+                  
+                  <li><a href="/tutorials/2024/09/24/geospatial-techno.html">Using Spatial Operators in GeoServer Filters</a></li>
+                  
+                    
+              </ul>
+            </div>
+          
+            
+            
+            
+            <div class="sidebar-category" onclick="toggleContents(this)" />
+              <h4>&nbsp;Developer notes</h4>
+              <ul>
+                
+                  
+                  
+                  
+                  <li><a href="/developer%20notes/2021/03/04/main-branch.html">GeoServer repository transition to main branch</a></li>
+                  
+                
+                  
+                  
+                    
+                  
+                  
+                    
+                  
+                  
+                    
+                  
+                  
+                    
+                  
+                  
+                    
+                  
+                  
+                    
+                  
+                  
+                    
+                  
+                  
+                    
+                  
+                  
+                    
+                  
+                  
+                    
+                  
+                  
+                    
+                  
+                  
+                    
+                  
+                  
+                    
+                  
+                  
+                    
+                  
+                  
+                    
+                  
+                  
+                    
+                  
+                  
+                    
+                  
+                  
+                    
+                  
+                  
+                    
+                  
+                  
+                    
+                  
+                  
+                    
+                  
+                  
+                    
+                  
+                  
+                    
+                  
+                  
+                    
+                  
+                  
+                    
+                  
+                  
+                    
+                  
+                  
+                    
+                  
+                  
+                    
+                  
+                  
+                    
+                  
+                  
+                    
+                  
+                  
+                    
+                  
+                  
+                    
+                  
+                  
+                    
+                  
+                  
+                    
+                  
+                  
+                    
+              </ul>
+            </div>
+          
+        </div>
+      </div>
+      <div id="footer">
+    <span class="left"><a href="https://geoserver.org/feed.xml"><img alt="Atom feed" src="https://geoserver.org/img/rss-icon.png" height="16" width="16">Atom feed</a></span>
+    <span class="right">
+        &copy;2026 <a href="https://www.osgeo.org/">Open Source Geospatial Foundation</a>. License <a href="https://creativecommons.org/licenses/by/3.0/">Creative Commons Attribution</a>.
+    </span>
+</div>
+
+    </div>
+        <script src="/js/jquery-1.11.1.min.js"></script>
+    <script src="/js/bootstrap-3.0.3.min.js"></script>
+    <script src="/js/ol.js"></script>
+    <script src="/js/app.js"></script>
+    <script>
+    $(document).ready(function() {
+        if (typeof window.init != "undefined") {
+          init();
+        }
+    });
+    </script>
+    
+  </body>
+</html>

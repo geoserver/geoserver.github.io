@@ -1,0 +1,119 @@
+---
+author: Gabriel Roldan
+date: 2026-12-16
+layout: post
+title: GeoServer 3.0.3 Release
+categories:
+- Announcements
+tags:
+- Release
+release: release_302
+version: 3.0.3
+jira_version: 18142
+--- 
+
+GeoServer [3.0.3](/release/3.0.3/) release is now available
+with downloads
+([bin](https://sourceforge.net/projects/geoserver/files/GeoServer/3.0.3/geoserver-3.0.3-bin.zip/download),
+[war](https://sourceforge.net/projects/geoserver/files/GeoServer/3.0.3/geoserver-3.0.3-war.zip/download),
+[windows](https://sourceforge.net/projects/geoserver/files/GeoServer/3.0.3/GeoServer-3.0.3-winsetup.exe/download)), along with 
+[docs](https://sourceforge.net/projects/geoserver/files/GeoServer/3.0.3/geoserver-3.0.3-htmldoc.zip/download) and
+[extensions](https://sourceforge.net/projects/geoserver/files/GeoServer/3.0.3/extensions/).
+
+This is a stable release of GeoServer recommended for production use.
+GeoServer 3.0.3 includes the latest [GeoTools 35.3](https://github.com/geotools/geotools/releases/tag/35.3) and [GeoWebCache 2.0.3](https://github.com/GeoWebCache/geowebcache/releases/tag/2.0.3), along with [ImageN 0.9.4](https://github.com/eclipse-imagen/imagen/releases/tag/0.9.4).
+
+Thanks to Gabriel Roldan (Camptocamp) for making this release.
+
+## Release notes
+
+Improvement:
+
+* [GEOS-12093](https://osgeo-org.atlassian.net/browse/GEOS-12093) GSIP 226 - GeoServer 3.0.0 branch policy
+* [GEOS-12215](https://osgeo-org.atlassian.net/browse/GEOS-12215) Do not load complete catalog in workspace-scoped requests
+* [GEOS-12252](https://osgeo-org.atlassian.net/browse/GEOS-12252) Control flow rules make requests wait on a lock even below the limit
+* [GEOS-12265](https://osgeo-org.atlassian.net/browse/GEOS-12265) Importing a GeoPackage into a PostGIS store fails
+* [GEOS-12317](https://osgeo-org.atlassian.net/browse/GEOS-12317) WPS reports unknown execution ids as NoApplicableCode errors
+* [GEOS-12328](https://osgeo-org.atlassian.net/browse/GEOS-12328) Image processing tile cache keeps the tiles of asynchronous WPS processes until eviction
+* [GEOS-12342](https://osgeo-org.atlassian.net/browse/GEOS-12342) REST upload cannot replace the file of an existing GeoPackage or MBTiles store on Windows
+
+Bug:
+
+* [GEOS-7707](https://osgeo-org.atlassian.net/browse/GEOS-7707) Startup log complains about unrecognized gwcConfig element
+* [GEOS-8000](https://osgeo-org.atlassian.net/browse/GEOS-8000) WPS process cleanup error - date paring error
+* [GEOS-11167](https://osgeo-org.atlassian.net/browse/GEOS-11167) Editing layer not shows default style image when global services are disabled
+* [GEOS-11703](https://osgeo-org.atlassian.net/browse/GEOS-11703) HEAD and OPTIONS requests on the REST API return a 403
+* [GEOS-11924](https://osgeo-org.atlassian.net/browse/GEOS-11924) NullPointerException on reload with relinquishLog4jControl enabled
+* [GEOS-12128](https://osgeo-org.atlassian.net/browse/GEOS-12128) Warn that "Compute from SRS bounds" is unavailable for CRS without a defined extent (EPSG:404000)
+* [GEOS-12220](https://osgeo-org.atlassian.net/browse/GEOS-12220) the excel-wfs module cannot be used with the ogc-api-features service
+* [GEOS-12243](https://osgeo-org.atlassian.net/browse/GEOS-12243) MapML startup fails with empty GEOWEBCACHE_CACHE_DIR
+* [GEOS-12255](https://osgeo-org.atlassian.net/browse/GEOS-12255) Vector tiles include every feature in the bounding box when the style has more than five active rules
+* [GEOS-12256](https://osgeo-org.atlassian.net/browse/GEOS-12256) Coverage view shows nodata where overlapping granules have valid data in the selected band
+* [GEOS-12262](https://osgeo-org.atlassian.net/browse/GEOS-12262) ClassCastException on WMS requests with TIME or ELEVATION ranges when the max requested dimension values is set
+* [GEOS-12278](https://osgeo-org.atlassian.net/browse/GEOS-12278) 3.0.x CSS extension package lacks the asm jars
+* [GEOS-12279](https://osgeo-org.atlassian.net/browse/GEOS-12279) Mapbox vector tiles drop feature ids that are not in the typeName.number form
+* [GEOS-12280](https://osgeo-org.atlassian.net/browse/GEOS-12280) Tile requests fail while saving the caching defaults
+* [GEOS-12288](https://osgeo-org.atlassian.net/browse/GEOS-12288) Regression: exception when opening batch import with cascaded WMS
+* [GEOS-12289](https://osgeo-org.atlassian.net/browse/GEOS-12289) Monitoring records the JWT object instead of the username on bearer token requests
+* [GEOS-12294](https://osgeo-org.atlassian.net/browse/GEOS-12294) The disabled disk quota scans the whole tile cache at startup
+* [GEOS-12296](https://osgeo-org.atlassian.net/browse/GEOS-12296) Allow per-feature expressions in the spaceAround, maxDisplacement, autoWrap and charSpacing label vendor options
+* [GEOS-12298](https://osgeo-org.atlassian.net/browse/GEOS-12298) monitor-kafka plugin misses Jackson 2 dependencies on GeoServer 3, update to Confluent 8.4 / Kafka 4.4
+* [GEOS-12300](https://osgeo-org.atlassian.net/browse/GEOS-12300) WMS remote SLD loading ignores JVM HTTP/HTTPS proxy settings
+* [GEOS-12305](https://osgeo-org.atlassian.net/browse/GEOS-12305) OIDC: Bearer tokens get 401 when a filter chain has OIDC filters of two providers
+* [GEOS-12314](https://osgeo-org.atlassian.net/browse/GEOS-12314) OIDC Redirect Base URI does not resolve Proxy Base URL parameters
+* [GEOS-12315](https://osgeo-org.atlassian.net/browse/GEOS-12315) WPS storage cleaner runs one status query per temporary directory
+* [GEOS-12319](https://osgeo-org.atlassian.net/browse/GEOS-12319) sec-oidc does not resolve environment placeholders in the OIDC filter configuration
+* [GEOS-12330](https://osgeo-org.atlassian.net/browse/GEOS-12330) Active role service that fails to initialize is replaced by the default one without a home page warning
+* [GEOS-12331](https://osgeo-org.atlassian.net/browse/GEOS-12331) WCS exception handlers fail with a NPE on GET requests without parameters
+* [GEOS-12332](https://osgeo-org.atlassian.net/browse/GEOS-12332) OIDC: response mode of a login filter is not sent when another OIDC filter comes first on the chain
+* [GEOS-12333](https://osgeo-org.atlassian.net/browse/GEOS-12333) Security migrations and password re-encryption replace environment placeholders with their values
+* [GEOS-12334](https://osgeo-org.atlassian.net/browse/GEOS-12334) OIDC: warning about placeholders with no value for redirect URIs saved by an earlier version
+* [GEOS-12337](https://osgeo-org.atlassian.net/browse/GEOS-12337) WCS read limit estimate ignores overviews and overestimates the pixel size
+* [GEOS-12338](https://osgeo-org.atlassian.net/browse/GEOS-12338) OGC API Maps does not apply the default time and elevation when datetime is missing
+* [GEOS-12339](https://osgeo-org.atlassian.net/browse/GEOS-12339) Proxy Base URL from headers: improve the replacement of the template placeholders
+* [GEOS-12340](https://osgeo-org.atlassian.net/browse/GEOS-12340) Proxy Base URL from headers: a forwarded header with a list of values is copied in whole
+
+Task:
+
+* [GEOS-12212](https://osgeo-org.atlassian.net/browse/GEOS-12212) Update org.apache.tika:tika-core from 3.3.2 to 4.0.0
+* [GEOS-12257](https://osgeo-org.atlassian.net/browse/GEOS-12257) [GSIP-226] Adopt standard maven 3.0.3-SNAPSHOT versioning
+* [GEOS-12258](https://osgeo-org.atlassian.net/browse/GEOS-12258) mkdocs: Nightly download links
+* [GEOS-12313](https://osgeo-org.atlassian.net/browse/GEOS-12313) Update Spring framework, security, integration and ldap libraries
+* [GEOS-12324](https://osgeo-org.atlassian.net/browse/GEOS-12324) Remove unused com.ibm.icu:icu4j dependency
+* [GEOS-12341](https://osgeo-org.atlassian.net/browse/GEOS-12341) Upgrade GeoServer ACL to 3.1.0
+
+For the complete list see [3.0.3](https://github.com/geoserver/geoserver/releases/tag/3.0.3) release notes. 
+
+## Community Updates
+
+Community module development:
+
+* [GEOS-12196](https://osgeo-org.atlassian.net/browse/GEOS-12196) Drop ogcapi-images
+* [GEOS-12197](https://osgeo-org.atlassian.net/browse/GEOS-12197) Drop ogcapi-tiled-features
+* [GEOS-12287](https://osgeo-org.atlassian.net/browse/GEOS-12287) Integrate the GWC distributed in-memory tile cache, with its Hazelcast implementation
+* [GEOS-12304](https://osgeo-org.atlassian.net/browse/GEOS-12304) OpenSearch for EO: REST layer creation ignores mosaicCRS
+* [GEOS-12316](https://osgeo-org.atlassian.net/browse/GEOS-12316) Document sorting, paging and the rejectFullScanSort option of the vector mosaic store
+* [GEOS-12318](https://osgeo-org.atlassian.net/browse/GEOS-12318) OGC API Maps landing page JSON fails with 500 when no layer has bounds
+
+Community modules are shared as source code to encourage collaboration. If a topic being explored is of interest to you, please contact the module developer to offer assistance. 
+
+# About GeoServer 3.0 Series
+
+Additional information on GeoServer 3.0 series:
+
+* [GeoServer 3.0 User Manual](https://docs.geoserver.org/3.0.x/en/user/)
+* [GeoServer 3.0-RC, a crowdfunded success story]({% post_url 2026-04-21-geoserver-3-rc-crowdfunding-success %})
+* [GSIP-221](https://github.com/geoserver/geoserver/wiki/GSIP-221) MkDocs Migration
+* [GSIP-226](https://github.com/geoserver/geoserver/wiki/GSIP-226) GeoServer 3
+* [GSIP-233](https://github.com/geoserver/geoserver/wiki/GSIP-233) Community Pending Profile
+* [GSIP-236](https://github.com/geoserver/geoserver/wiki/GSIP-236) Lightening up the Core for GeoServer 3
+* [GSIP-238](https://github.com/geoserver/geoserver/wiki/GSIP-238) UI / UX Refresh
+* [GSIP 239](https://github.com/geoserver/geoserver/wiki/GSIP-239) Promote OIDC Community Module to Extension
+
+Release notes:
+( [3.0.3](https://github.com/geoserver/geoserver/releases/tag/3.0.3)
+| [3.0.2](https://github.com/geoserver/geoserver/releases/tag/3.0.2)
+| [3.0.1](https://github.com/geoserver/geoserver/releases/tag/3.0.1)
+| [3.0.0](https://github.com/geoserver/geoserver/releases/tag/3.0.0)
+) 
+

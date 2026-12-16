@@ -88,18 +88,11 @@ The upstream GeoTools and GeoWebCache projects have had similar improvements mad
 
 Improvement:
 
-* [GEOS-12093](https://osgeo-org.atlassian.net/browse/GEOS-12093) GSIP 226 - GeoServer 3.0.0 branch policy
 * [GEOS-12215](https://osgeo-org.atlassian.net/browse/GEOS-12215) Do not load complete catalog in workspace-scoped requests
-* [GEOS-12242](https://osgeo-org.atlassian.net/browse/GEOS-12242) About GeoServer page never updated for GS3
-* [GEOS-12252](https://osgeo-org.atlassian.net/browse/GEOS-12252) Control flow rules make requests wait on a lock even below the limit
-* [GEOS-12253](https://osgeo-org.atlassian.net/browse/GEOS-12253) Global GWC requests look up a workspace and a layer group named gwc
+* [GEOS-12251](https://osgeo-org.atlassian.net/browse/GEOS-12251) Double check Assembles include working Module Status
 * [GEOS-12254](https://osgeo-org.atlassian.net/browse/GEOS-12254) Add a per request cache for catalog and configuration lookups, use in JDBCConfig
-* [GEOS-12265](https://osgeo-org.atlassian.net/browse/GEOS-12265) Importing a GeoPackage into a PostGIS store fails
-* [GEOS-12266](https://osgeo-org.atlassian.net/browse/GEOS-12266) SLDService custom ramp gives wrong colors when there are more classes than colors
 * [GEOS-12267](https://osgeo-org.atlassian.net/browse/GEOS-12267) Use overviews by default in WCS GetCoverage
-* [GEOS-12317](https://osgeo-org.atlassian.net/browse/GEOS-12317) WPS reports unknown execution ids as NoApplicableCode errors
-* [GEOS-12328](https://osgeo-org.atlassian.net/browse/GEOS-12328) Image processing tile cache keeps the tiles of asynchronous WPS processes until eviction
-* [GEOS-12342](https://osgeo-org.atlassian.net/browse/GEOS-12342) REST upload cannot replace the file of an existing GeoPackage or MBTiles store on Windows
+* [GEOS-12296](https://osgeo-org.atlassian.net/browse/GEOS-12296) Allow per-feature expressions in the spaceAround, maxDisplacement, autoWrap and charSpacing label vendor options
 
 Bug:
 
@@ -111,25 +104,30 @@ Bug:
 * [GEOS-12128](https://osgeo-org.atlassian.net/browse/GEOS-12128) Warn that "Compute from SRS bounds" is unavailable for CRS without a defined extent (EPSG:404000)
 * [GEOS-12190](https://osgeo-org.atlassian.net/browse/GEOS-12190) ConfigLoader.loadService() logging error when new module available
 * [GEOS-12220](https://osgeo-org.atlassian.net/browse/GEOS-12220) the excel-wfs module cannot be used with the ogc-api-features service
+* [GEOS-12242](https://osgeo-org.atlassian.net/browse/GEOS-12242) About GeoServer page never updated for GS3
 * [GEOS-12243](https://osgeo-org.atlassian.net/browse/GEOS-12243) MapML startup fails with empty GEOWEBCACHE_CACHE_DIR
 * [GEOS-12250](https://osgeo-org.atlassian.net/browse/GEOS-12250) Regression: GeoServerTileCache not tracking images for cleanup
-* [GEOS-12251](https://osgeo-org.atlassian.net/browse/GEOS-12251) Double check Assembles include working Module Status
+* [GEOS-12252](https://osgeo-org.atlassian.net/browse/GEOS-12252) Control flow rules make requests wait on a lock even below the limit
+* [GEOS-12253](https://osgeo-org.atlassian.net/browse/GEOS-12253) Global GWC requests look up a workspace and a layer group named gwc
 * [GEOS-12255](https://osgeo-org.atlassian.net/browse/GEOS-12255) Vector tiles include every feature in the bounding box when the style has more than five active rules
 * [GEOS-12256](https://osgeo-org.atlassian.net/browse/GEOS-12256) Coverage view shows nodata where overlapping granules have valid data in the selected band
 * [GEOS-12262](https://osgeo-org.atlassian.net/browse/GEOS-12262) ClassCastException on WMS requests with TIME or ELEVATION ranges when the max requested dimension values is set
+* [GEOS-12265](https://osgeo-org.atlassian.net/browse/GEOS-12265) Importing a GeoPackage into a PostGIS store fails
+* [GEOS-12266](https://osgeo-org.atlassian.net/browse/GEOS-12266) SLDService custom ramp gives wrong colors when there are more classes than colors
 * [GEOS-12278](https://osgeo-org.atlassian.net/browse/GEOS-12278) 3.0.x CSS extension package lacks the asm jars
 * [GEOS-12279](https://osgeo-org.atlassian.net/browse/GEOS-12279) Mapbox vector tiles drop feature ids that are not in the typeName.number form
 * [GEOS-12280](https://osgeo-org.atlassian.net/browse/GEOS-12280) Tile requests fail while saving the caching defaults
 * [GEOS-12288](https://osgeo-org.atlassian.net/browse/GEOS-12288) Regression: exception when opening batch import with cascaded WMS
 * [GEOS-12289](https://osgeo-org.atlassian.net/browse/GEOS-12289) Monitoring records the JWT object instead of the username on bearer token requests
 * [GEOS-12294](https://osgeo-org.atlassian.net/browse/GEOS-12294) The disabled disk quota scans the whole tile cache at startup
-* [GEOS-12296](https://osgeo-org.atlassian.net/browse/GEOS-12296) Allow per-feature expressions in the spaceAround, maxDisplacement, autoWrap and charSpacing label vendor options
 * [GEOS-12300](https://osgeo-org.atlassian.net/browse/GEOS-12300) WMS remote SLD loading ignores JVM HTTP/HTTPS proxy settings
 * [GEOS-12301](https://osgeo-org.atlassian.net/browse/GEOS-12301) gdal-wcs fails GeoServer startup with GDAL 3.9
 * [GEOS-12305](https://osgeo-org.atlassian.net/browse/GEOS-12305) OIDC: Bearer tokens get 401 when a filter chain has OIDC filters of two providers
 * [GEOS-12314](https://osgeo-org.atlassian.net/browse/GEOS-12314) OIDC Redirect Base URI does not resolve Proxy Base URL parameters
 * [GEOS-12315](https://osgeo-org.atlassian.net/browse/GEOS-12315) WPS storage cleaner runs one status query per temporary directory
+* [GEOS-12317](https://osgeo-org.atlassian.net/browse/GEOS-12317) WPS reports unknown execution ids as NoApplicableCode errors
 * [GEOS-12319](https://osgeo-org.atlassian.net/browse/GEOS-12319) sec-oidc does not resolve environment placeholders in the OIDC filter configuration
+* [GEOS-12328](https://osgeo-org.atlassian.net/browse/GEOS-12328) Image processing tile cache keeps the tiles of asynchronous WPS processes until eviction
 * [GEOS-12330](https://osgeo-org.atlassian.net/browse/GEOS-12330) Active role service that fails to initialize is replaced by the default one without a home page warning
 * [GEOS-12331](https://osgeo-org.atlassian.net/browse/GEOS-12331) WCS exception handlers fail with a NPE on GET requests without parameters
 * [GEOS-12332](https://osgeo-org.atlassian.net/browse/GEOS-12332) OIDC: response mode of a login filter is not sent when another OIDC filter comes first on the chain
@@ -138,9 +136,11 @@ Bug:
 * [GEOS-12337](https://osgeo-org.atlassian.net/browse/GEOS-12337) WCS read limit estimate ignores overviews and overestimates the pixel size
 * [GEOS-12339](https://osgeo-org.atlassian.net/browse/GEOS-12339) Proxy Base URL from headers: improve the replacement of the template placeholders
 * [GEOS-12340](https://osgeo-org.atlassian.net/browse/GEOS-12340) Proxy Base URL from headers: a forwarded header with a list of values is copied in whole
+* [GEOS-12342](https://osgeo-org.atlassian.net/browse/GEOS-12342) REST upload cannot replace the file of an existing GeoPackage or MBTiles store on Windows
 
 Task:
 
+* [GEOS-12093](https://osgeo-org.atlassian.net/browse/GEOS-12093) GSIP 226 - GeoServer 3.0.0 branch policy
 * [GEOS-12212](https://osgeo-org.atlassian.net/browse/GEOS-12212) Update org.apache.tika:tika-core from 3.3.2 to 4.0.0
 * [GEOS-12257](https://osgeo-org.atlassian.net/browse/GEOS-12257) [GSIP-226] Adopt standard maven 3.0.3-SNAPSHOT versioning
 * [GEOS-12258](https://osgeo-org.atlassian.net/browse/GEOS-12258) mkdocs: Nightly download links

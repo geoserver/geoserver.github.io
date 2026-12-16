@@ -49,32 +49,40 @@ We welcome feedback and encourage everyone to try out the new service. For more 
 
 This release includes some improvements to how GeoServer is built and released:
 
-* This release completes the [GSIP-226](https://github.com/geoserver/geoserver/wiki/GSIP-226) GeoServer 3.0.0 branch policy activity, the nightly builds change from `3.0.0-SNAPSHOT` to `3.0.4-SNAPSHOT` (indicating the next release on the 3.0.x branch).
+* The assembly workflow now checks that each extension includes a "module status" entry. This shows up on the [module status](https://docs.geoserver.org/3.0.x/en/user/configuration/status/#config_serverstatus_module) page (listing what has been installed) and is also available for scripts to check via the REST API.
 
-* The way in which this version number is applied has changed with the adoption of [Maven CI Friendly Versions](https://maven.apache.org/maven-ci-friendly.html), where a property `revision` is defined once, rather than being managed in all 100+ GeoServer modules.
+  As module status is a non-functional addition it was an easy item to overlook when publishing an extension. These status entries can also report back on their health and happiness with details such as driver version used.
 
-* Finally the build and release scripts, which were written in a mix of `bash` and `ant`, have been combined into a bash `functions` import on `main`, so the build server obtains a script from `main` and then change branches to `3.0.x` to make the release. Previously some scripts would need to be back ported to prior branches to be effective. 
+  <a href="/img/posts/3.0.3/module-status-postgis.png" target="_blank" rel="noopener">
+    <img src="/img/posts/3.0.3/module-status-postgis.png" alt="PostGIS DataStore module status reporting the PostgreSQL JDBC driver version" class="screensnap"/>
+  </a>
 
-Together these changes can be seen on the `3.0.x` branch [pom.xml](https://github.com/geoserver/geoserver/blob/3.0.x/src/pom.xml):
+* This release completes the [GSIP-226](https://github.com/geoserver/geoserver/wiki/GSIP-226) GeoServer 3.0.0 branch policy activity, changing nightly builds to `3.0.4-SNAPSHOT` (indicating 3.0.4 is next release on the 3.0.x branch).
 
-```xml
-  <modelVersion>4.0.0</modelVersion>
-  <groupId>org.geoserver</groupId>
-  <artifactId>geoserver</artifactId>
-  <version>${revision}</version>
-  <packaging>pom</packaging>
-  <name>GeoServer</name>
-  <inceptionYear>2006</inceptionYear>
-  
-  ...
-  <properties>
-    <!-- ================================ -->
-    <!-- Project version management       -->
-    <!-- ================================ -->
-    <revision>3.0.4-SNAPSHOT</revision>
-```
+  The way in which this version number is applied has changed with the adoption of [Maven CI Friendly Versions](https://maven.apache.org/maven-ci-friendly.html), where a property `revision` is defined once, rather than being managed in each of the 39 GeoServer module `pom.xml` files, 98 extension modules, and 132 community modules.
 
-The upstream GeoTools and GeoWebCache projects have had similar improvements made. Thanks to Jody Garnett (GeoCat) for these improvements, and to Gabriel Roldan (Camptocamp) for being brave enough to try this initial release with the changes in place.
+  Together these changes can be seen on the `3.0.x` branch [pom.xml](https://github.com/geoserver/geoserver/blob/3.0.x/src/pom.xml):
+
+  ```xml
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.geoserver</groupId>
+    <artifactId>geoserver</artifactId>
+    <version>${revision}</version>
+    <packaging>pom</packaging>
+    <name>GeoServer</name>
+    <inceptionYear>2006</inceptionYear>
+    
+    ...
+    <properties>
+      <!-- ================================ -->
+      <!-- Project version management       -->
+      <!-- ================================ -->
+      <revision>3.0.4-SNAPSHOT</revision>
+  ```
+
+* The build and release scripts, which were written in a mix of `bash` and `ant`, have been combined into a bash `functions` import on `main`, so the build server obtains a script from `main` and then change branches to `3.0.x` to make the release. Previously some scripts would need to be back ported to prior branches to be effective. 
+
+The upstream GeoTools and GeoWebCache projects have had similar improvements made. Thanks to Jody Garnett (GeoCat) for these improvements, and to Gabriel Roldan (Camptocamp) for being brave enough to try this initial release with the new scripts.
 
 ## Release notes
 

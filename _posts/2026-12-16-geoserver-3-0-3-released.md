@@ -45,6 +45,62 @@ The OGC API Maps community module continues to improve following its [alignment 
 
 We welcome feedback and encourage everyone to try out the new service. For more information see [OGC API Maps](https://docs.geoserver.org/3.0.x/en/user/community/ogc-api/maps/) in the user manual.
 
+## Protomaps basemaps
+
+GeoServer can now render the [Protomaps basemap](https://protomaps.com/) styles from a PMTiles archive, with results close to what MapLibre shows in the browser. The [PMTiles](https://docs.geoserver.org/3.0.x/en/user/community/pmtiles-store/) community store reads the archive, and the MBStyle extension renders it with the Protomaps style, so the same basemap is available as WMS, WMTS or a printable map.
+
+<a href="/img/posts/3.0.3/protomaps-basemap.png" target="_blank" rel="noopener">
+  <img src="/img/posts/3.0.3/protomaps-basemap.png" alt="Protomaps light basemap of New York rendered by GeoServer through WMS, with road shields, POI icons and wrapped park names" class="screensnap"/>
+</a>
+
+Most of the work happened in GeoTools 35.3, where the MBStyle module learned the parts of the MapLibre style specification that the Protomaps styles use:
+
+* expressions: `format`, `in`, `interpolate`, `step`, `match` on numbers and arrays, `is-supported-script`, the `!` filter operator, and colors returned by `rgb()` or `hsl()`;
+* label placement: `text-variable-anchor`, `text-radial-offset`, `text-letter-spacing`, `symbol-sort-key`, a `text-max-width` that wraps like MapLibre, and road shields that stay upright;
+* zoom levels that match the web clients, so a style renders the same at the same zoom whatever the client.
+
+Some of these needed new label vendor options, which work in SLD and CSS styles too:
+
+* `autoWrapBalanced` splits a label into lines of about the same width;
+* `displacementAnchor` keeps a displaced label to one side of its point;
+* `groupPriority` ranks a group of labels by its highest priority, so a long minor road does not win over a short major one;
+* `spaceAround`, `maxDisplacement`, `autoWrap` and `charSpacing` accept per-feature expressions.
+
+See the [labeling reference](https://docs.geoserver.org/3.0.x/en/user/styling/sld/reference/labeling/) for details. The PMTiles store also gets a Browse button, to pick the archive from object storage and see its tile format, layers and zoom levels before saving the store.
+
+Thanks to Andrea Aime (GeoSolutions) for the MBStyle and labeling work, and to Gabriel Roldan (Camptocamp) for the PMTiles store.
+
+## Rendering performance
+
+GeoTools 35.3 also makes map rendering faster in several places:
+
+* faster rendering of lines with very small dash arrays ([GEOT-8024](https://osgeo-org.atlassian.net/browse/GEOT-8024));
+* label conflict detection looks only at nearby labels, and builds fewer throwaway objects ([GEOT-7926](https://osgeo-org.atlassian.net/browse/GEOT-7926), [GEOT-7925](https://osgeo-org.atlassian.net/browse/GEOT-7925));
+* optimized style management in the renderer ([GEOT-7985](https://osgeo-org.atlassian.net/browse/GEOT-7985));
+* PostGIS geometries are read in bulk from WKB ([GEOT-7972](https://osgeo-org.atlassian.net/browse/GEOT-7972)).
+
+## New community modules
+
+Three new community modules come with this release.
+
+The Check for Updates module tells the administrator when a newer GeoServer release is out ([GEOS-12228](https://osgeo-org.atlassian.net/browse/GEOS-12228)).
+
+<a href="/img/posts/3.0.3/updates-checker-status.png" target="_blank" rel="noopener">
+  <img src="/img/posts/3.0.3/updates-checker-status.png" alt="Check for Updates status page" class="screensnap"/>
+</a>
+
+The PgSTAC module publishes a [pgSTAC](https://github.com/stac-utils/pgstac) database as a STAC API, with rules to control which collections and items each user sees ([GEOS-12320](https://osgeo-org.atlassian.net/browse/GEOS-12320)).
+
+<a href="/img/posts/3.0.3/pgstac-landing-page.png" target="_blank" rel="noopener">
+  <img src="/img/posts/3.0.3/pgstac-landing-page.png" alt="PgSTAC STAC API landing page" class="screensnap"/>
+</a>
+
+The GWC in-memory tile cache keeps hot tiles in memory, on each node or shared across a cluster with Hazelcast ([GEOS-12287](https://osgeo-org.atlassian.net/browse/GEOS-12287)).
+
+<a href="/img/posts/3.0.3/memorycache-heap.png" target="_blank" rel="noopener">
+  <img src="/img/posts/3.0.3/memorycache-heap.png" alt="In-memory tile cache configuration" class="screensnap"/>
+</a>
+
 ## Build Updates
 
 This release includes some improvements to how GeoServer is built and released:
